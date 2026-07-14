@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanessa Reis | Cabelo & Maquiagem</title>
+    <!-- Google Fonts para Elegância -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-gradient-start: #2e2a27;
+            --bg-gradient-end: #171514;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --gold-primary: #d4af37;
+            --gold-hover: #f3e5ab;
+            --text-light: #f5f5f5;
+            --text-muted: #b5afab;
+            --accent-warm: #8c7865;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+            color: var(--text-light);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Fundo com efeito sutil de brilho */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.08), transparent 60%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER / NAV */
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            position: sticky;
+            top: 0;
+            background: rgba(23, 21, 20, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .logo-text span {
+            color: var(--gold-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-primary);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 100px 0 80px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .brush-effect {
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 320px;
+            height: 80px;
+            background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.25) 0%, rgba(212, 175, 55, 0) 70%);
+            filter: blur(15px);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-title-wrapper {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 15px;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 400;
+            font-style: italic;
+            letter-spacing: -1px;
+            color: var(--text-light);
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .hero-subtitle {
+            font-family: 'Cinzel', serif;
+            font-size: 1.1rem;
+            letter-spacing: 8px;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            font-weight: 400;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+
+        .hero-description {
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            font-weight: 300;
+        }
+
+        /* BOTÕES PRINCIPAIS */
+        .cta-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 60px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px 35px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold-primary), #b38f29);
+            color: #171514;
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(212, 175, 55, 0.3);
+            background: linear-gradient(135deg, var(--gold-hover), var(--gold-primary));
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--gold-primary);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-hover);
+        }
+
+        /* MODAL DE AGENDAMENTO */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: #23201d;
+            border: 1px solid var(--gold-primary);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px 30px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transform: translateY(-30px);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--gold-primary);
+        }
+
+        .modal h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .modal-subtitle {
+            color: var(--gold-primary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .service-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            padding: 18px 20px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .service-link:hover {
+            border-color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.08);
+            transform: translateX(5px);
+        }
+
+        .service-name {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+
+        .service-name i {
+            color: var(--gold-primary);
+        }
+
+        .service-price {
+            font-family: 'Playfair Display', serif;
+            color: var(--gold-primary);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* SERVIÇOS */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.3);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* PORTFÓLIO */
+        .portfolio-section {
+            padding: 80px 0;
+            background: rgba(0, 0, 0, 0.15);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
+            background: #23201d;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .portfolio-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(180deg, rgba(46, 42, 39, 0.4) 0%, rgba(23, 21, 20, 0.9) 100%);
+        }
+
+        .portfolio-placeholder i {
+            font-size: 3rem;
+            color: var(--gold-primary);
+            margin-bottom: 15px;
+            opacity: 0.7;
+        }
+
+        .portfolio-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 30px 20px 20px 20px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.95));
+            text-align: left;
+        }
+
+        .portfolio-info h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .portfolio-info p {
+            font-size: 0.85rem;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* CERTIFICADOS */
+        .certificates-section {
+            padding: 80px 0;
+        }
+
+        .certificates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .certificate-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .certificate-card:hover {
+            border-color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .certificate-icon {
+            font-size: 2.2rem;
+            color: var(--gold-primary);
+            margin-bottom: 15px;
+        }
+
+        .certificate-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .certificate-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* LOCALIZAÇÃO */
+        .map-section {
+            padding: 80px 0;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .map-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+        }
+
+        .map-iframe-container {
+            width: 100%;
+            height: 400px;
+            border: 0;
+        }
+
+        .map-info-box {
+            text-align: center;
+            padding: 25px;
+            background: rgba(23, 21, 20, 0.9);
+        }
+
+        .map-info-box p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        /* RODAPÉ */
+        .footer-info {
+            background: rgba(0, 0, 0, 0.4);
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .social-item {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color 0.3s;
+        }
+
+        .social-item i {
+            font-size: 1.5rem;
+            color: var(--gold-primary);
+        }
+
+        .social-item:hover {
+            color: var(--gold-primary);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .hero-subtitle {
+                font-size: 0.95rem;
+                letter-spacing: 5px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .cta-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+                max-width: 320px;
+            }
+            .social-links {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+            }
+            .map-iframe-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CABEÇALHO -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo-text">Vanessa <span>Reis</span></a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#portfolio">Portfólio</a></li>
+                <li><a href="#certificados">Certificados</a></li>
+                <li><a href="#localizacao">Localização</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+        <div class="brush-effect"></div>
+        <div class="container">
+            <div class="hero-title-wrapper">
+                <h1 class="hero-title">Vanessa Reis</h1>
+            </div>
+            <div class="hero-subtitle">Cabelo & Maquiagem</div>
+            
+            <p class="hero-description">
+                Especialista em realçar sua beleza natural de forma elegante, personalizada e sofisticada. Viva uma experiência de beleza sob medida para os seus momentos mais especiais.
+            </p>
+
+            <!-- BOTÕES DE AÇÃO -->
+            <div class="cta-container">
+                <!-- Botão que abre a janelinha (Modal) de Serviços -->
+                <button onclick="openModal()" class="btn btn-primary">
+                    <i class="fa-regular fa-calendar-check"></i> Agende seu Horário
+                </button>
+                
+                <!-- Botão WhatsApp direto -->
+                <a href="https://wa.me/5561992699354" target="_blank" class="btn btn-secondary">
+                    <i class="fa-brands fa-whatsapp"></i> Conversar no WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- JANELA MODAL DE OPÇÕES DE AGENDAMENTO -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3>Selecione o Serviço</h3>
+            <div class="modal-subtitle">Escolha para agendar o seu horário</div>
+            
+            <div class="services-list">
+                <!-- Opção 1: Secar Cabelo -->
+                <a href="https://calendly.com/matheussouzabrandaodias/secar-cabelo" target="_blank" class="service-link">
+                    <span class="service-name">
+                        <i class="fa-solid fa-wind"></i> Secar Cabelo
+                    </span>
+                    <span class="service-price">R$ 30</span>
+                </a>
+
+                <!-- Opção 2: Corte Simples -->
+                <a href="https://calendly.com/matheussouzabrandaodias/corte-simples" target="_blank" class="service-link">
+                    <span class="service-name">
+                        <i class="fa-solid fa-scissors"></i> Corte Simples
+                    </span>
+                    <span class="service-price">R$ 50</span>
+                </a>
+
+                <!-- Opção 3: Maquiagem & Cabelo (Personalizado) -->
+                <a href="https://wa.me/5561992699354?text=Olá,%20Vanessa!%20Quero%20fazer%20um%20agendamento%20personalizado%20de%20Cabelo%20e%20Maquiagem." target="_blank" class="service-link">
+                    <span class="service-name">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Produção Completa
+                    </span>
+                    <span class="service-price">Sob consulta</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEÇÃO SERVIÇOS -->
+    <section class="container" id="servicos" style="padding-bottom: 80px;">
+        <h2 class="section-title">Nossas Especialidades</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h3>Maquiagem Social & Festas</h3>
+                <p>Produções personalizadas para casamentos, formaturas e eventos corporativos, garantindo durabilidade, sofisticação e conforto.</p>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-scissors"></i>
+                </div>
+                <h3>Corte & Estilo</h3>
+                <p>Cortes modernos alinhados com o seu formato de rosto, personalidade e estilo de vida para renovar completamente sua autoestima.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">
+                    <i class="fa-solid fa-sparkles"></i>
+                </div>
+                <h3>Coloração & Mechas</h3>
+                <p>Especialista em loiros e morenas iluminadas, utilizando técnicas modernas para preservar a integridade e brilho do fio.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO ÚLTIMOS TRABALHOS -->
+    <section class="portfolio-section" id="portfolio">
+        <div class="container">
+            <h2 class="section-title">Últimos Trabalhos</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-placeholder">
+                        <i class="fa-solid fa-camera"></i>
+                        <p>Substitua por foto real</p>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Penteados Exclusivos</h4>
+                        <p>Noivas & Madrinhas</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-placeholder">
+                        <i class="fa-solid fa-camera"></i>
+                        <p>Substitua por foto real</p>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Maquiagem Social</h4>
+                        <p>Formandas & Eventos</p>
+                    </div>
+                </div>
+
+                <div class="portfolio-item">
+                    <div class="portfolio-placeholder">
+                        <i class="fa-solid fa-camera"></i>
+                        <p>Substitua por foto real</p>
+                    </div>
+                    <div class="portfolio-info">
+                        <h4>Coloração & Mechas</h4>
+                        <p>Loiros & Morena Iluminada</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO CERTIFICADOS -->
+    <section class="certificates-section" id="certificados">
+        <div class="container">
+            <h2 class="section-title">Formação & Certificados</h2>
+            <div class="certificates-grid">
+                <div class="certificate-card">
+                    <div class="certificate-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h4>Especialização em Colorimetria</h4>
+                    <p>Dominando a arte das cores para loiros e morenas iluminadas perfeitas.</p>
+                </div>
+
+                <div class="certificate-card">
+                    <div class="certificate-icon">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <h4>Maquiagem de Alta Definição (HD)</h4>
+                    <p>Foco em durabilidade extrema e acabamento de pele perfeito para fotografia de noivas.</p>
+                </div>
+
+                <div class="certificate-card">
+                    <div class="certificate-icon">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h4>Técnicas de Penteado de Noivas</h4>
+                    <p>Certificação avançada em penteados estruturados e semi-presos modernos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO LOCALIZAÇÃO -->
+   <!-- SEÇÃO LOCALIZAÇÃO CORRIGIDA PARA VALPARAÍSO-GO -->
+    <section class="map-section" id="localizacao">
+        <div class="container">
+            <h2 class="section-title">Nosso Espaço</h2>
+            <div class="map-wrapper">
+                <!-- 
+                     Mapa Interativo do Google Maps focado em Valparaíso de Goiás.
+                     Caso queira colocar a rua exata futuramente, basta substituir "Valparaiso+de+Goias" 
+                     pelo seu endereço (ex: Rua+Nome+da+Rua,+Numero,+Valparaiso+de+Goias) no campo "q=" abaixo.
+                -->
+                <iframe 
+                    class="map-iframe-container"
+                    src="https://maps.google.com/maps?q=Valparaiso+de+Goias&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                
+                <div class="map-info-box">
+                    <p><i class="fa-solid fa-location-dot" style="color: var(--gold-primary); margin-right: 8px;"></i> Atendemos com hora marcada em Valparaíso - GO.</p>
+                    <a href="https://maps.app.goo.gl/nF9NNdoGDc2SCxZeA" target="_blank" class="btn btn-secondary" style="padding: 10px 25px; font-size: 0.85rem;">
+                        <i class="fa-solid fa-map-location-dot"></i> ABRIR NO GOOGLE MAPS
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ & CONTATOS -->
+    <footer class="footer-info" id="contato">
+        <div class="container">
+            <div class="social-links">
+                <a href="https://instagram.com/vanessacolorista_" target="_blank" class="social-item">
+                    <i class="fa-brands fa-instagram"></i> @vanessacolorista_
+                </a>
+                <a href="https://wa.me/5561992699354" target="_blank" class="social-item">
+                    <i class="fa-brands fa-whatsapp"></i> (61) 99269-9354
+                </a>
+            </div>
+            <p class="copyright">
+                &copy; 2026 Vanessa Reis - Cabelo & Maquiagem. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT PARA CONTROLAR O MODAL -->
+    <script>
+        const modal = document.getElementById('bookingModal');
+
+        function openModal() {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Evita scroll na página com o modal aberto
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto'; // Habilita o scroll novamente
+        }
+
+        // Fecha o modal se o usuário clicar fora dele
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+</html>
