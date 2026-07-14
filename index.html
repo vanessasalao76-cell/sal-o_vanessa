@@ -767,15 +767,11 @@
 
     <!-- SEÇÃO LOCALIZAÇÃO -->
    <!-- SEÇÃO LOCALIZAÇÃO CORRIGIDA PARA VALPARAÍSO-GO -->
+    <!-- SEÇÃO LOCALIZAÇÃO COM DISTÂNCIA DINÂMICA -->
     <section class="map-section" id="localizacao">
         <div class="container">
             <h2 class="section-title">Nosso Espaço</h2>
             <div class="map-wrapper">
-                <!-- 
-                     Mapa Interativo do Google Maps focado em Valparaíso de Goiás.
-                     Caso queira colocar a rua exata futuramente, basta substituir "Valparaiso+de+Goias" 
-                     pelo seu endereço (ex: Rua+Nome+da+Rua,+Numero,+Valparaiso+de+Goias) no campo "q=" abaixo.
-                -->
                 <iframe 
                     class="map-iframe-container"
                     src="https://maps.google.com/maps?q=Valparaiso+de+Goias&t=&z=14&ie=UTF8&iwloc=&output=embed" 
@@ -785,7 +781,11 @@
                 </iframe>
                 
                 <div class="map-info-box">
-                    <p><i class="fa-solid fa-location-dot" style="color: var(--gold-primary); margin-right: 8px;"></i> Atendemos com hora marcada em Valparaíso - GO.</p>
+                    <!-- O texto abaixo será atualizado pelo JavaScript se a cliente permitir a localização -->
+                    <p id="texto-distancia">
+                        <i class="fa-solid fa-location-dot" style="color: var(--gold-primary); margin-right: 8px;"></i> 
+                        Atendemos com hora marcada em Valparaíso - GO.
+                    </p>
                     <a href="https://maps.app.goo.gl/nF9NNdoGDc2SCxZeA" target="_blank" class="btn btn-secondary" style="padding: 10px 25px; font-size: 0.85rem;">
                         <i class="fa-solid fa-map-location-dot"></i> ABRIR NO GOOGLE MAPS
                     </a>
