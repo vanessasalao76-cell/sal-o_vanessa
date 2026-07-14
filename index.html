@@ -768,12 +768,74 @@
     <!-- SEÇÃO LOCALIZAÇÃO -->
    <!-- SEÇÃO LOCALIZAÇÃO CORRIGIDA PARA VALPARAÍSO-GO -->
     <!-- SEÇÃO LOCALIZAÇÃO COM DISTÂNCIA DINÂMICA -->
-  <script>
-        // Coordenadas aproximadas do seu salão em Valparaíso - GO
+ <!-- SEÇÃO LOCALIZAÇÃO (MAPA SEGURO + DISTÂNCIA DINÂMICA) -->
+    <section class="map-section" id="localizacao">
+        <div class="container">
+            <h2 class="section-title">Nosso Espaço</h2>
+            <div class="map-wrapper">
+                <!-- Mapa oficial de incorporação (embed) focado em Valparaíso de Goiás -->
+                <iframe 
+                    class="map-iframe-container"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d57579.51649987974!2d-48.01166444999999!3d-16.06830005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935a265691d09e37%3A0x6b107b3104da8bc6!2sValpara%C3%ADso%20de%20Goi%C3%A1s%20-%20GO!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                
+                <div class="map-info-box">
+                    <p id="texto-distancia">
+                        <i class="fa-solid fa-location-dot" style="color: var(--gold-primary); margin-right: 8px;"></i> 
+                        Atendemos com hora marcada em Valparaíso - GO.
+                    </p>
+                    <a href="https://maps.app.goo.gl/nF9NNdoGDc2SCxZeA" target="_blank" class="btn btn-secondary" style="padding: 10px 25px; font-size: 0.85rem;">
+                        <i class="fa-solid fa-map-location-dot"></i> ABRIR NO GOOGLE MAPS
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ & CONTATOS -->
+    <footer class="footer-info" id="contato">
+        <div class="container">
+            <div class="social-links">
+                <a href="https://instagram.com/vanessacolorista_" target="_blank" class="social-item">
+                    <i class="fa-brands fa-instagram"></i> @vanessacolorista_
+                </a>
+                <a href="https://wa.me/5561992699354" target="_blank" class="social-item">
+                    <i class="fa-brands fa-whatsapp"></i> (61) 99269-9354
+                </a>
+            </div>
+            <p class="copyright">
+                &copy; 2026 Vanessa Reis - Cabelo & Maquiagem. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT CORRIGIDO E PROTEGIDO CONTRA ERROS -->
+    <script>
+        const modal = document.getElementById('bookingModal');
+
+        function openModal() {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // --- SISTEMA DE DISTÂNCIA SEGURO ---
         const SALON_LAT = -16.0683;
         const SALON_LON = -47.9766;
 
-        // Função matemática para calcular a distância (Fórmula de Haversine)
         function calcularDistancia(lat1, lon1, lat2, lon2) {
             const R = 6371; // Raio da Terra em km
             const dLat = (lat2 - lat1) * Math.PI / 180;
@@ -783,38 +845,39 @@
                 Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
                 Math.sin(dLon/2) * Math.sin(dLon/2);
             const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-            return R * c; // Retorna a distância em km
+            return R * c;
         }
 
-        // Função que pede permissão e lê a localização da cliente
         function obterLocalizacaoCliente() {
             const campoTexto = document.getElementById('texto-distancia');
+            if (!campoTexto) return;
 
             if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(
                     (position) => {
-                        const clienteLat = position.coords.latitude;
-                        const clienteLon = position.coords.longitude;
-                        
-                        // Calcula os km de distância
-                        const km = calcularDistancia(clienteLat, clienteLon, SALON_LAT, SALON_LON);
-                        
-                        // Atualiza o texto na tela formatando com uma casa decimal (ex: 4.5 km)
-                        campoTexto.innerHTML = `
-                            <i class="fa-solid fa-location-dot" style="color: var(--gold-primary); margin-right: 8px;"></i> 
-                            Atendemos com hora marcada em Valparaíso - GO. Estamos a <strong>${km.toFixed(1)} km</strong> de você.
-                        `;
+                        try {
+                            const clienteLat = position.coords.latitude;
+                            const clienteLon = position.coords.longitude;
+                            const km = calcularDistancia(clienteLat, clienteLon, SALON_LAT, SALON_LON);
+                            
+                            campoTexto.innerHTML = `
+                                <i class="fa-solid fa-location-dot" style="color: var(--gold-primary); margin-right: 8px;"></i> 
+                                Atendemos com hora marcada em Valparaíso - GO. Estamos a <strong>${km.toFixed(1)} km</strong> de você.
+                            `;
+                        } catch (e) {
+                            console.error("Erro ao calcular distância:", e);
+                        }
                     },
                     (error) => {
-                        console.log("Permissão de localização negada ou indisponível.");
-                        // Se ela negar ou houver erro, o texto original continua sem alterações
-                    }
+                        console.log("Localização recusada ou indisponível.");
+                    },
+                    { timeout: 10000 } // Limite de 10 segundos para não travar a requisição
                 );
             }
         }
 
-        // Executa a função assim que a página termina de carregar
-        window.addEventListener('DOMContentLoaded', obterLocalizacaoCliente);
+        // Garante que a busca por localização só ocorra após o carregamento total do site
+        window.addEventListener('load', obterLocalizacaoCliente);
     </script>
 
     <!-- RODAPÉ & CONTATOS -->
